@@ -709,11 +709,61 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #shrine-name-editor:not([hidden]) { margin: 14px 0; }
 #shrine-name-editor summary { cursor: pointer; color: var(--ink); font-size: .875rem; }
 
+.top-actions{gap:12px}
+.top-actions .outline{font-weight:550}
+#account-btn{color:#244b37;background:#edf3eb;border-color:#d8e5d6;gap:7px}
+#account-btn:hover{background:#e4eee1}
+#account-btn .icon{flex:none;width:17px;height:17px}
+#account-btn[data-cloud="true"]{color:white;background:var(--green);border-color:var(--green)}
+#account-btn[data-alert="true"]{background:#fff2e6;color:#8f4124;border-color:#eed6c5}
+#account-btn:disabled,button:disabled{opacity:.65;cursor:wait}
+#profile-btn{display:none}
+#save-state{color:#526851}
+#account-dialog{width:454px}
+.user-panel{border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:17px 0 4px;overflow-wrap:anywhere}
+.user-panel .seal{flex:none;display:grid;place-content:center;line-height:1.1;min-width:32px}
+.user-panel p,.cloud-note,.daily-box p,.move-panel p,.cloud-privacy p{font-size:12px;line-height:1.7;color:#566958;margin:5px 0 0;word-break:keep-all;overflow-wrap:anywhere}
+.user-panel strong{font-size:16px;font-weight:650}
+.cloud-info{font-size:14px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
+.cloud-info:empty{display:none}
+#account-message{font-size:13px;color:#395e44;background:#f1f6ef;border-radius:8px;padding:11px 13px}
+#account-message.warn{color:#914734;background:#fdf2ec}
+.google-button{font-size:14px;min-height:46px;width:100%;font-weight:600;border-color:#b4c5b5}
+.cloud-note{text-align:center;margin-top:12px}
+.cloud-privacy{margin-top:18px;padding:15px 0 0;border-top:1px solid var(--line)}
+.cloud-privacy summary{font-size:12px;color:#536854;cursor:pointer}
+.move-panel{margin-top:14px;padding:16px;background:#f8f6f1;border-radius:10px;font-size:14px}
+.move-panel button{margin:14px 12px 0 0}
+.daily-box{font-size:13px;padding:16px 0 0}
+.daily-box>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.daily-box b{color:var(--green);font-variant-numeric:tabular-nums}
+#meter{width:100%;height:8px;display:block;margin:10px 0;border:0;background:#e5eae2;accent-color:var(--green);border-radius:7px;overflow:hidden}
+#meter::-webkit-progress-bar{background:#e5eae2}
+#meter::-webkit-progress-value{background:var(--green)}
+#memo-length{float:right;color:#657565;font-weight:400}
+#memo-length.over{color:var(--red)}
+#sync-alert{width:390px}
+#sync-alert .dialog-actions{justify-content:flex-end}
+#cloud-notice{display:flex;align-items:center;justify-content:space-between;font-size:13px;padding:12px 18px;background:#fff5e7;color:#783e24;line-height:1.6;gap:8px;word-break:keep-all}
+#cloud-notice button{font-size:12px;flex-shrink:0;text-decoration:underline;color:inherit}
+#cloud-notice[hidden]{display:none}
+body.saving :is(.quick-check,button[type="submit"],#confirm-delete,#move-now,#import-file){pointer-events:none;opacity:.6}
+@media(max-width:720px){
+ .top-actions{gap:8px}.top-actions .outline{font-size:11px;min-height:34px}
+ .breadcrumb{font-size:0}.breadcrumb::before{content:"참배록";font-family:var(--serif);font-weight:700;color:var(--ink);font-size:17px;letter-spacing:.04em}
+ .breadcrumb span,.breadcrumb b{display:none}
+ #account-btn .icon{width:14px;height:14px}
+ .topbar{padding:0 14px}.user-panel strong{font-size:15px}
+}
+@media(max-width:385px){#backup-btn span{display:none}#backup-btn{width:35px}#backup-btn .icon{width:15px;height:15px}.top-actions{gap:6px}}
+
 </style>
 </head>
 <body>
 <aside class="rail"><a href="#" class="brand" aria-label="참배록 홈"><span class="seal">參<br>拜</span><span><b>참배록</b><small>SANPAI JOURNAL</small></span></a><div class="rail-caption">나의 순례 노트</div><nav aria-label="주요 메뉴"><button class="nav-item selected" data-nav="all"><i data-icon="map"></i>나의 지도<span class="nav-num" id="nav-total"></span></button><button class="nav-item" data-nav="visited"><i data-icon="check"></i>방문 기록<span class="nav-num" id="nav-visited">0</span></button><button class="nav-item" data-nav="goshuin"><i data-icon="stamp"></i>고슈인 수집<span class="nav-num" id="nav-goshuin">0</span></button><button class="nav-item" data-nav="wish"><i data-icon="bookmark"></i>가고 싶은 곳<span class="nav-num" id="nav-wish">0</span></button></nav><div class="rail-bottom"><div class="little-torii" aria-hidden="true"><svg viewBox="0 0 120 80"><path d="M14 14Q60 24 106 14M21 31H99M37 22L33 73M83 22L87 73M60 23V31" fill="none" stroke="currentColor" stroke-width="5"/></svg></div><p>한 곳, 한 번의 발걸음.<br>차곡차곡 쌓이는 나의 여행.</p><button class="quiet" id="about-btn"><i data-icon="help"></i> 이용 안내</button></div></aside>
-<main><header class="topbar"><div class="breadcrumb">나의 여행 기록 <span>/</span> <b>참배 지도</b></div><div class="top-actions"><span class="save-state" id="save-state"><span></span>이 기기에 저장</span><button class="outline" id="backup-btn"><i data-icon="download"></i><span>백업 · 복원</span></button><button class="avatar" id="profile-btn" aria-label="이용 안내">旅</button></div></header>
+<main><header class="topbar"><div class="breadcrumb">나의 여행 기록 <span>/</span> <b>참배 지도</b></div><div class="top-actions"><span class="save-state" id="save-state"><span></span>이 기기에 저장</span><button class="outline" id="backup-btn" aria-label="백업 · 복원"><i data-icon="download"></i><span>백업 · 복원</span></button><button class="outline" id="account-btn" type="button" aria-label="Google 로그인과 계정 관리" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg><span id="account-caption">Google 로그인</span></button>
+<button class="avatar" id="profile-btn" aria-label="이용 안내">旅</button></div></header><div id="cloud-notice" role="status" hidden><span id="cloud-notice-text"></span><button id="notice-link">계정 관리</button></div>
+
 <section class="workspace"><div class="page-intro"><div><div class="eyebrow">MY SHRINE JOURNAL</div><h1 id="page-title">나의 참배 지도<span class="title-dot">.</span></h1><p id="page-subtitle">다녀온 곳을 표시하고, 소중한 고슈인의 기억을 모아보세요.</p></div><button class="primary" id="add-btn"><i data-icon="search"></i>검색해서 추가</button></div>
 <div class="collection-tabs" role="tablist" aria-label="고슈인 목록 구분"><button role="tab" aria-selected="true" data-collection="shrine" id="shrine-tab"><i data-icon="torii"></i><span>신사 고슈인</span><b id="collection-shrine-count">216</b></button><button role="tab" aria-selected="false" data-collection="temple" id="temple-tab"><i data-icon="temple"></i><span>절 고슈인</span><b id="collection-temple-count">0</b></button><span class="collection-hint" id="collection-hint">신사와 절의 고슈인을 나누어 기록해요</span></div><section class="stats" aria-label="나의 기록 통계"><article><span class="stat-icon"><i data-icon="torii"></i></span><div><span class="stat-label">방문한 곳</span><p><b id="stat-visited">0</b><small> / <span id="stat-total">0</span>곳</small></p></div><span class="stat-tag">나의 발자취</span></article><article><span class="stat-icon red"><i data-icon="stamp"></i></span><div><span class="stat-label" id="goshuin-stat-label">모은 신사 고슈인</span><p><b id="stat-goshuin">0</b><small>곳</small></p></div></article><article><span class="stat-icon gold"><i data-icon="bookmark"></i></span><div><span class="stat-label">가고 싶은 곳</span><p><b id="stat-wish">0</b><small>곳</small></p></div></article><article class="progress-stat"><div><span class="stat-label">방문한 지역</span><p><b id="stat-prefs">0</b><small> / 47 도도부현</small></p></div><div class="progress-ring" id="pref-ring"><span id="pref-percent">0<small>%</small></span></div></article></section>
 <div class="controls"><form class="search" id="search-form" role="search"><i data-icon="search"></i><input id="search" placeholder="이름을 검색해 찾거나 새로 추가하세요" aria-label="장소 검색" maxlength="100" autocomplete="off"><button type="submit" class="search-submit" aria-label="새 장소 검색">검색<i data-icon="arrow"></i></button></form><button class="outline" id="filter-btn"><i data-icon="filter"></i>지역 · 분류<span id="filter-count" hidden></span></button><div class="view-switch" aria-label="보기 선택"><button id="map-view-btn" class="active" aria-pressed="true"><i data-icon="map"></i>지도</button><button id="list-view-btn" aria-pressed="false"><i data-icon="list"></i>목록</button></div></div>
@@ -724,7 +774,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <dialog id="detail-dialog" aria-labelledby="detail-title"><form id="detail-form"><div class="dialog-head"><span class="eyebrow">A MOMENT TO REMEMBER</span><button type="button" class="icon-button" data-close aria-label="닫기"><i data-icon="close"></i></button></div><div id="detail-badge" class="badge"></div><h2 id="detail-title"></h2><p id="detail-japanese" class="shrine-japanese" lang="ja" hidden></p><p id="detail-location" class="muted"></p><details id="shrine-name-editor" hidden><summary>한글·일본어 이름 편집</summary>
 <label class="field">한국어 이름<input id="edit-korean-name" maxlength="140" lang="ko" placeholder="예: 메이지 신궁"></label>
 <label class="field">일본어 이름<input id="edit-japanese-name" maxlength="140" lang="ja" placeholder="예: 明治神宮"></label>
-</details><div class="detail-checks"><label class="check-tile"><input type="checkbox" id="detail-visited"><span><b>방문했어요</b><small>이곳에 나의 발자취 남기기</small></span><i data-icon="check"></i></label><label class="check-tile stamp"><input type="checkbox" id="detail-goshuin"><span><b>고슈인을 받았어요</b><small>소중한 한 장의 기록</small></span><i data-icon="stamp"></i></label></div><label class="field">방문일 <span class="optional">선택</span><input type="date" id="detail-date"></label><label class="field">나의 메모 <span class="optional">선택</span><textarea id="detail-note" rows="3" maxlength="5000" placeholder="고슈인초를 펼쳤던 순간, 다시 가고 싶은 이유…"></textarea></label><label class="wish-check"><input type="checkbox" id="detail-wish">가고 싶은 곳에 담기</label><div class="dialog-actions"><a id="detail-maps" class="outline" target="_blank" rel="noopener noreferrer"><i data-icon="external"></i>구글 지도</a><button class="primary" type="submit"><i data-icon="check"></i>기록 저장</button></div><p class="storage-note">이 브라우저에 저장됩니다. 백업으로 기록을 옮길 수 있어요.</p>
+</details><div class="detail-checks"><label class="check-tile"><input type="checkbox" id="detail-visited"><span><b>방문했어요</b><small>이곳에 나의 발자취 남기기</small></span><i data-icon="check"></i></label><label class="check-tile stamp"><input type="checkbox" id="detail-goshuin"><span><b>고슈인을 받았어요</b><small>소중한 한 장의 기록</small></span><i data-icon="stamp"></i></label></div><label class="field">방문일 <span class="optional">선택</span><input type="date" id="detail-date"></label><label class="field">나의 메모 <span class="optional">선택</span><span id="memo-length" class="optional"></span><textarea id="detail-note" rows="3" maxlength="500" placeholder="고슈인초를 펼쳤던 순간, 다시 가고 싶은 이유…"></textarea></label><label class="wish-check"><input type="checkbox" id="detail-wish">가고 싶은 곳에 담기</label><div class="dialog-actions"><a id="detail-maps" class="outline" target="_blank" rel="noopener noreferrer"><i data-icon="external"></i>구글 지도</a><button class="primary" type="submit"><i data-icon="check"></i>기록 저장</button></div><p class="storage-note">이 브라우저에 저장됩니다. 백업으로 기록을 옮길 수 있어요.</p>
 <div id="custom-place-actions" hidden>
   <button type="button" class="quiet delete-link" id="delete-place">내가 추가한 장소 삭제</button>
 </div></form></dialog>
@@ -744,7 +794,50 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <dialog id="discover-dialog" aria-labelledby="discover-title"><div class="dialog-head"><h2 id="discover-title">검색해서 장소 추가</h2><button type="button" class="icon-button" data-close aria-label="닫기"><i data-icon="close"></i></button></div><p class="muted">한국어·일본어·영어 이름으로 찾아보세요.<br>지역을 확인하고 신사 또는 절 목록에 추가할 수 있어요.</p><form id="discover-form" class="discover-search" role="search"><label class="sr-only" for="discover-query">새로 추가할 장소 이름</label><input id="discover-query" placeholder="예: 도다이지, 젠코지, 東大寺" maxlength="100" autocomplete="off" required><button class="primary" type="submit" id="discover-submit"><i data-icon="search"></i>검색</button></form><p class="search-status" id="discover-status" role="status" aria-live="polite">찾아보고 싶은 신사나 절의 이름을 입력해 주세요.</p><div id="discover-results"></div><div class="search-notes"><span>장소 정보 · 참배록 목록 및 Wikipedia</span><button type="button" class="quiet" id="manual-add-btn">직접 입력하기 <i data-icon="arrow"></i></button></div></dialog>
 <dialog id="confirm-place-dialog" aria-labelledby="confirm-place-title"><form id="confirm-place-form"><div class="dialog-head"><h2 id="confirm-place-title">목록에 추가하기</h2><button type="button" class="icon-button" data-close aria-label="닫기"><i data-icon="close"></i></button></div><div id="confirm-kind-badge" class="badge"></div><h3 class="confirm-place-name" id="confirm-place-name"></h3><p id="confirm-place-location" class="muted"></p><label class="field">추가할 목록<select id="confirm-place-kind" required><option value="shrine">신사 고슈인</option><option value="temple">절 고슈인</option></select></label><label class="field">지역<select id="confirm-place-pref" required><option value="">지역을 선택해 주세요</option></select></label><label class="wish-check"><input type="checkbox" id="confirm-place-visited" checked>방문한 곳으로 추가</label><label class="wish-check"><input type="checkbox" id="confirm-place-goshuin">고슈인도 받았어요</label><p class="storage-note">방문일과 메모는 추가한 뒤 기록 창에서 남길 수 있어요.</p><div class="dialog-actions"><button type="button" class="outline" data-close>취소</button><button class="primary" type="submit" id="confirm-place-add">절 목록에 추가</button></div></form></dialog>
 <dialog id="add-dialog"><form id="add-form"><div class="dialog-head"><h2>직접 장소 추가</h2><button type="button" class="icon-button" data-close aria-label="닫기"><i data-icon="close"></i></button></div><p class="muted">검색되지 않는 장소는 직접 입력할 수 있어요.</p><label class="field">장소 이름<input id="add-name" required maxlength="100" placeholder="예: 스와대사 가미샤 마에미야"></label><div class="field-row"><label class="field">지역<select id="add-pref" required></select></label><label class="field">종류<select id="add-kind"><option value="shrine">신사</option><option value="temple">사찰</option></select></label></div><div class="field-row"><label class="field">위도 <span class="optional">선택</span><input id="add-lat" type="number" step="any" min="-90" max="90" placeholder="예: 35.99"></label><label class="field">경도 <span class="optional">선택</span><input id="add-lng" type="number" step="any" min="-180" max="180" placeholder="예: 138.13"></label></div><p class="storage-note">좌표가 있으면 지도에도 표시됩니다. 없으면 목록에서 확인할 수 있어요.</p><div class="dialog-actions"><button type="button" class="outline" data-close>취소</button><button class="primary" type="submit">장소 추가</button></div></form></dialog>
-<dialog id="about-dialog"><div class="dialog-head"><h2>참배록 이용 안내</h2><button class="icon-button" data-close aria-label="닫기"><i data-icon="close"></i></button></div><div class="help-content"><span class="seal">參<br>拜</span><h3>한 곳, 한 번의 발걸음.</h3><p>지도 핀이나 장소 이름을 누르면 방문 여부, 고슈인 수령 여부, 방문일과 메모를 기록할 수 있습니다. 목록 오른쪽의 체크 버튼으로 방문 여부를 빠르게 바꿀 수도 있습니다.</p><p>‘고슈인을 받았어요’를 선택하면 방문도 함께 체크됩니다. ‘가고 싶은 곳’은 방문 여부와 별개로 남길 수 있습니다.</p><p>기록은 현재 기기와 브라우저에 저장되며 기기 간 자동 동기화는 제공하지 않습니다. ‘백업 · 복원’에서 파일로 내보내 다른 기기로 옮기세요.</p><p>신사 고슈인과 절 고슈인은 별도 목록과 통계로 관리합니다. 기존 사찰 100곳은 제거했으며 절 목록은 새로 검색해 추가하는 곳으로 채워집니다. 한국어·일본어·영어 이름으로 검색한 뒤 실제 지역을 확인해 추가하세요. 검색 결과가 없으면 직접 입력할 수 있습니다.</p><p>신사의 사격은 옛 관국폐사 명단과 장소 정보를 대조해 표시합니다. 같은 이름의 신사는 지역과 위치로 구분하며, 사격을 특정하기 어려운 곳은 ‘사격 미확인’으로 표시합니다.</p></div></dialog>
+<dialog id="account-dialog" aria-labelledby="account-title">
+  <div class="dialog-head"><h2 id="account-title">내 참배록</h2><button class="icon-button" data-close aria-label="닫기"><i data-icon="close"></i></button></div>
+  <div class="user-panel">
+    <span class="seal" aria-hidden="true">參<br>拜</span>
+    <div><strong id="user-label">이 기기의 기록</strong><p id="user-contact">로그인하지 않고 이용 중입니다.</p></div>
+  </div>
+  <p id="account-message" class="cloud-info" role="status"></p>
+  <div id="local-options">
+    <p class="cloud-info">Google 계정으로 로그인하면 같은 계정으로 접속한 기기에서 방문 기록과 고슈인을 함께 볼 수 있어요. 이 기기의 기존 기록은 직접 선택해야 복사됩니다.</p>
+    <button id="google-login" class="outline google-button">Google 계정으로 로그인</button>
+    <p class="cloud-note">로그인 상태는 현재 탭에서 유지됩니다. 공용 기기에서는 이용 후 로그아웃하세요.</p>
+  </div>
+  <div id="online-options" hidden>
+    <div class="daily-box" id="daily-box">
+      <div><strong>오늘 남은 저장 횟수</strong><b id="remaining"></b></div>
+      <progress max="100" value="100" id="meter" aria-label="오늘 남은 저장 횟수"></progress>
+      <p>한국 시간 자정에 100회로 초기화됩니다. 조회와 검색은 차감되지 않아요.</p>
+    </div>
+    <div class="move-panel" hidden id="move-panel">
+      <b>이 기기에서 작성한 기록이 있어요</b>
+      <p id="local-stats"></p>
+      <p>본인 기록인지 확인해 주세요. 계정에 같은 장소의 기록이 있으면 계정 내용을 유지하고, 기기의 원본은 그대로 둡니다.</p>
+      <button id="move-now" class="primary">이 계정에 복사</button>
+      <button data-close class="quiet">나중에</button>
+    </div>
+    <div class="dialog-actions">
+      <button class="outline" id="retry-sync">다시 연결</button>
+      <button class="outline" id="logout">로그아웃</button>
+    </div>
+  </div>
+  <button id="retry-sdk" class="outline" hidden>로그인 연결 다시 시도</button>
+  <details class="cloud-privacy">
+    <summary>저장 범위와 개인정보</summary>
+    <p>로그인하면 이 사이트의 Firebase 프로젝트에 계정별로 방문일, 고슈인 수령 여부, 메모, 가고 싶은 곳과 추가 장소를 저장합니다. Google 로그인에는 계정 식별 정보가 사용됩니다. 다른 이용자의 접근은 차단하며 관리자 권한으로는 데이터에 접근할 수 있습니다.</p>
+    <p>기기 전용 기록은 이 브라우저를 사용하는 사람에게 보일 수 있습니다. 공용 기기에서 개인 기록을 기기용으로 복원하지 마세요. 로그아웃해도 계정의 기록은 유지됩니다.</p>
+    <p>계정에 저장하려면 인터넷 연결이 필요합니다. 지도는 Esri에서 불러오고, 새 장소를 검색하면 검색어를 위키백과에 전송합니다.</p>
+  </details>
+</dialog>
+<dialog id="sync-alert" aria-labelledby="sync-alert-title">
+  <div class="dialog-head"><h2 id="sync-alert-title">저장 안내</h2></div>
+  <p id="sync-alert-text" class="cloud-info"></p>
+  <div class="dialog-actions"><button data-close class="primary">확인</button></div>
+</dialog>
+<dialog id="about-dialog"><div class="dialog-head"><h2>참배록 이용 안내</h2><button class="icon-button" data-close aria-label="닫기"><i data-icon="close"></i></button></div><div class="help-content"><span class="seal">參<br>拜</span><h3>한 곳, 한 번의 발걸음.</h3><p>지도 핀이나 장소 이름을 누르면 방문 여부, 고슈인 수령 여부, 방문일과 메모를 기록할 수 있습니다. 목록 오른쪽의 체크 버튼으로 방문 여부를 빠르게 바꿀 수도 있습니다.</p><p>‘고슈인을 받았어요’를 선택하면 방문도 함께 체크됩니다. ‘가고 싶은 곳’은 방문 여부와 별개로 남길 수 있습니다.</p><p>비로그인 기록은 현재 브라우저에 저장됩니다. Google 계정으로 로그인하면 해당 계정의 기록이 기기 간 동기화됩니다. 계정 메뉴에서 기기 기록을 직접 복사할 수 있습니다. 매일 한국 시간 자정부터 계정당 100번 저장할 수 있습니다. 검색과 열람은 횟수에서 제외됩니다.</p><p>신사 고슈인과 절 고슈인은 별도 목록과 통계로 관리합니다. 기존 사찰 100곳은 제거했으며 절 목록은 새로 검색해 추가하는 곳으로 채워집니다. 한국어·일본어·영어 이름으로 검색한 뒤 실제 지역을 확인해 추가하세요. 검색 결과가 없으면 직접 입력할 수 있습니다.</p><p>신사의 사격은 옛 관국폐사 명단과 장소 정보를 대조해 표시합니다. 같은 이름의 신사는 지역과 위치로 구분하며, 사격을 특정하기 어려운 곳은 ‘사격 미확인’으로 표시합니다.</p></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 /* data.js */
@@ -1352,10 +1445,19 @@ function toast(message){$('toast').textContent=message;$('toast').classList.add(
 const validDate=Journal.validDate;
 const validateBackup=Journal.validate;
 function snapshot(r=records,c=customPlaces){return {app:'sanpai-journal',version:2,exportedAt:new Date().toISOString(),records:r,customPlaces:c};}
+function countMemo(){
+  const n=$('detail-note').value.length;
+  $('memo-length').textContent=n+' / 500';
+  $('memo-length').classList.toggle('over',n>500);
+}
+$('detail-note').addEventListener('input',countMemo);
 function saveData(nextRecords=records,nextPlaces=customPlaces){
+  return Sync.save(nextRecords,nextPlaces);
+}
+function saveLocal(nextRecords=records,nextPlaces=customPlaces){
   try {
     if (localStorage.getItem(STORAGE_KEY)!==lastStoredSnapshot) {
-      toast('다른 탭에서 기록이 변경되었습니다. 새로고침 후 다시 시도해 주세요.');
+      Sync.notice('다른 탭에서 기록이 변경되었습니다. 새로고침 후 다시 시도해 주세요.');
       return false;
     }
     const serialized=JSON.stringify(snapshot(nextRecords,nextPlaces));
@@ -1364,12 +1466,12 @@ function saveData(nextRecords=records,nextPlaces=customPlaces){
     records=nextRecords;
     customPlaces=nextPlaces;
     storageOK=true;
-    updateSaveState();
+    Sync.update();
     return true;
   } catch {
     storageOK=false;
-    updateSaveState();
-    toast('저장하지 못했습니다. 브라우저 저장 공간과 설정을 확인해 주세요.');
+    Sync.update();
+    Sync.notice('저장하지 못했습니다. 브라우저 저장 공간과 설정을 확인해 주세요.');
     return false;
   }
 }
@@ -1442,7 +1544,7 @@ function openDetail(id){const p=allPlaces().find(p=>p.id===id);if(!p)return;curr
     $('edit-japanese-name').defaultValue=ja;
     for (const input of editor.querySelectorAll('input')) input.value=input.defaultValue;
   }
-  $('detail-badge').textContent=isTemple(p)?'절 · 사찰':`신사 · ${categoryLabel(p)}`;$('detail-badge').style.setProperty('--c',COLORS[p.category]||'#516c5e');$('detail-location').textContent=`${p.prefecture}${p.note?' · '+p.note:''}`;$('detail-visited').checked=!!r.visited;$('detail-goshuin').checked=!!r.goshuin;$('detail-date').value=r.date||'';$('detail-date').disabled=!r.visited;$('detail-note').value=r.note||'';$('detail-wish').checked=!!r.wish;$('detail-maps').href=Number.isFinite(p.lat)?`https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name+' '+p.prefecture)}`;showDialog('detail-dialog');}
+  $('detail-badge').textContent=isTemple(p)?'절 · 사찰':`신사 · ${categoryLabel(p)}`;$('detail-badge').style.setProperty('--c',COLORS[p.category]||'#516c5e');$('detail-location').textContent=`${p.prefecture}${p.note?' · '+p.note:''}`;$('detail-visited').checked=!!r.visited;$('detail-goshuin').checked=!!r.goshuin;$('detail-date').value=r.date||'';$('detail-date').disabled=!r.visited;$('detail-note').value=r.note||'';countMemo();$('detail-wish').checked=!!r.wish;$('detail-maps').href=Number.isFinite(p.lat)?`https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name+' '+p.prefecture)}`;showDialog('detail-dialog');}
 $('delete-place').addEventListener('click', () => {
   const place = customPlaces.find(item => item.id === currentId);
   if (!place) return;
@@ -1454,11 +1556,11 @@ $('delete-place').addEventListener('click', () => {
   $('delete-error').hidden = true;
   showDialog('delete-dialog');
 });
-$('confirm-delete').addEventListener('click', () => {
+$('confirm-delete').addEventListener('click', async () => {
   const next = Journal.removeCustomPlace(currentId, customPlaces, records);
   if (!next) return;
-  if (!saveData(next.records, next.customPlaces)) {
-    $('delete-error').textContent = $('toast').textContent;
+  if (!await saveData(next.records, next.customPlaces)) {
+    $('delete-error').textContent = $('sync-alert-text').textContent;
     $('delete-error').hidden = false;
     return;
   }
@@ -1475,28 +1577,28 @@ document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault()
 $('search-form').addEventListener('submit',e=>{e.preventDefault();openDiscover($('search').value);});
 $('search').addEventListener('input',e=>{search=e.target.value;limit=60;render(true);});$('sort').addEventListener('change',()=>render());
 document.querySelectorAll('[data-status]').forEach(b=>b.addEventListener('click',()=>{status=b.dataset.status;limit=60;document.querySelectorAll('[data-status]').forEach(el=>{el.classList.toggle('active',el===b);el.setAttribute('aria-pressed',String(el===b));});render(true);}));
-$('place-list').addEventListener('click',e=>{const d=e.target.closest('[data-detail]'),c=e.target.closest('[data-check]');if(d)openDetail(d.dataset.detail);if(c){const id=c.dataset.check,r=rec(id),visited=!r.visited;const next={...records,[id]:{visited,goshuin:visited?!!r.goshuin:false,wish:!!r.wish,date:visited?r.date||'':'',note:r.note||'',updatedAt:new Date().toISOString()}};if(saveData(next)){render();toast(visited?'발자취를 남겼습니다.':r.goshuin?'방문 체크와 고슈인 수령을 해제했습니다.':'방문 체크를 해제했습니다.');}}if(e.target.closest('[data-discover]'))openDiscover(search);if(e.target.closest('[data-show-all]')){selectedCategories.clear();selectedPrefs.clear();selectedTypes.clear();search='';$('search').value='';setNav('all');}});
+$('place-list').addEventListener('click',async e=>{const d=e.target.closest('[data-detail]'),c=e.target.closest('[data-check]');if(d)openDetail(d.dataset.detail);if(c){const id=c.dataset.check,r=rec(id),visited=!r.visited;const next={...records,[id]:{visited,goshuin:visited?!!r.goshuin:false,wish:!!r.wish,date:visited?r.date||'':'',note:r.note||'',updatedAt:new Date().toISOString()}};if(await saveData(next)){render();toast(visited?'발자취를 남겼습니다.':r.goshuin?'방문 체크와 고슈인 수령을 해제했습니다.':'방문 체크를 해제했습니다.');}}if(e.target.closest('[data-discover]'))openDiscover(search);if(e.target.closest('[data-show-all]')){selectedCategories.clear();selectedPrefs.clear();selectedTypes.clear();search='';$('search').value='';setNav('all');}});
 $('load-more').addEventListener('click',()=>{limit+=60;const top=$('place-list').scrollTop;render();$('place-list').scrollTop=top;});
 $('detail-visited').addEventListener('change',e=>{$('detail-date').disabled=!e.target.checked;if(!e.target.checked){$('detail-goshuin').checked=false;$('detail-date').value='';}});$('detail-goshuin').addEventListener('change',e=>{if(e.target.checked){$('detail-visited').checked=true;$('detail-date').disabled=false;}});
-$('detail-form').addEventListener('submit',e=>{e.preventDefault();if(!validDate($('detail-date').value)){toast('방문일을 확인해 주세요.');return;}const next={...records,[currentId]:{visited:$('detail-visited').checked,goshuin:$('detail-goshuin').checked,wish:$('detail-wish').checked,date:$('detail-visited').checked?$('detail-date').value:'',note:$('detail-note').value.trim(),updatedAt:new Date().toISOString()}};let nextPlaces=customPlaces;
+$('detail-form').addEventListener('submit',async e=>{e.preventDefault();if($('detail-note').value.length>500 && $('detail-note').value!==rec(currentId).note){Sync.notice('이전 메모를 복사해 보관한 후 500자 이내로 작성해 주세요.');return;}if(!validDate($('detail-date').value)){toast('방문일을 확인해 주세요.');return;}const next={...records,[currentId]:{visited:$('detail-visited').checked,goshuin:$('detail-goshuin').checked,wish:$('detail-wish').checked,date:$('detail-visited').checked?$('detail-date').value:'',note:$('detail-note').value.trim(),updatedAt:new Date().toISOString()}};let nextPlaces=customPlaces;
   if (!$('shrine-name-editor').hidden) {
     const ko=$('edit-korean-name'), ja=$('edit-japanese-name');
     if (ko.value.trim()!==ko.defaultValue || ja.value.trim()!==ja.defaultValue) {
       nextPlaces=customPlaces.map(p=>p.id===currentId ? {...p,nameKo:ko.value.trim(),nameJa:ja.value.trim()} : p);
     }
   }
-  if(saveData(next,nextPlaces)){$('detail-dialog').close();render();toast('소중한 여행의 기억을 저장했습니다.');}});
+  if(await saveData(next,nextPlaces)){$('detail-dialog').close();render();toast('소중한 여행의 기억을 저장했습니다.');}});
 function setView(v){view=v;$('explorer').classList.toggle('list-only',v==='list');['map','list'].forEach(k=>{$(`${k}-view-btn`).classList.toggle('active',k===v);$(`${k}-view-btn`).setAttribute('aria-pressed',String(k===v));});if(map&&v==='map'){map.invalidateSize();drawMap();}}
 $('map-view-btn').addEventListener('click',()=>setView('map'));$('list-view-btn').addEventListener('click',()=>setView('list'));$('fit-btn').addEventListener('click',()=>fitMap());$('map-retry').addEventListener('click',()=>location.reload());
 function chips(container,values,set,type){$(container).innerHTML=values.map(([val,label,color])=>`<button class="chip" data-chip-type="${type}" data-value="${escapeHTML(val)}" aria-pressed="${set.has(val)}">${color?`<span class="chip-dot" style="background:${color}"></span>`:''}${escapeHTML(label)}</button>`).join('');}
 function renderDraftFilters(){chips('category-chips',[...new Set(collectionPlaces().map(p=>p.category))].map(v=>[v,categoryLabel({category:v,kind:collection}),COLORS[v]]),draftCats,'cat');chips('pref-chips',PREFS.map(v=>[v,v]),draftPrefs,'pref');}
 $('filter-btn').addEventListener('click',()=>{draftCats=new Set(selectedCategories);draftPrefs=new Set(selectedPrefs);draftTypes=new Set(selectedTypes);renderDraftFilters();showDialog('filter-dialog');});$('filter-dialog').addEventListener('click',e=>{const b=e.target.closest('[data-chip-type]');if(!b)return;const set=b.dataset.chipType==='cat'?draftCats:b.dataset.chipType==='pref'?draftPrefs:draftTypes;set.has(b.dataset.value)?set.delete(b.dataset.value):set.add(b.dataset.value);b.setAttribute('aria-pressed',String(set.has(b.dataset.value)));});$('reset-filters').addEventListener('click',()=>{draftCats.clear();draftPrefs.clear();draftTypes.clear();renderDraftFilters();});$('apply-filters').addEventListener('click',()=>{selectedCategories=draftCats;selectedPrefs=draftPrefs;selectedTypes=draftTypes;limit=60;$('filter-dialog').close();render(true);});$('active-filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-reset-all')){selectedCategories.clear();selectedPrefs.clear();selectedTypes.clear();}else{const set=b.dataset.removeFilter==='cat'?selectedCategories:b.dataset.removeFilter==='pref'?selectedPrefs:selectedTypes;set.delete(b.dataset.value);}limit=60;render(true);});
-$('backup-btn').addEventListener('click',()=>showDialog('backup-dialog'));$('export-btn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`참배록_백업_${new Date().toLocaleDateString('sv-SE')}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);toast('백업 파일을 만들었습니다. 안전하게 보관해 주세요.');});$('import-file').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>5*1024*1024)throw new Error('5MB 이하의 백업 파일을 선택해 주세요.');const valid=validateBackup(JSON.parse(await file.text()));const combined=new Map(customPlaces.map(p=>[p.id,p]));valid.customPlaces.forEach(p=>combined.set(p.id,p));if(saveData({...records,...valid.records},[...combined.values()])){$('backup-dialog').close();render(true);toast('백업 기록을 가져왔습니다.');}}catch(err){toast(err instanceof SyntaxError?'올바른 JSON 백업 파일이 아닙니다.':err.message||'파일을 읽지 못했습니다.');}finally{e.target.value='';}});
+$('backup-btn').addEventListener('click',()=>showDialog('backup-dialog'));$('export-btn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`참배록_백업_${new Date().toLocaleDateString('sv-SE')}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);toast('백업 파일을 만들었습니다. 안전하게 보관해 주세요.');});$('import-file').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>5*1024*1024)throw new Error('5MB 이하의 백업 파일을 선택해 주세요.');const initial=Sync.session();const valid=validateBackup(JSON.parse(await file.text()));if(initial!==Sync.session())return;if(Sync.isAccount()&&!confirm('백업을 현재 Google 계정에 합칠까요? 같은 장소의 기록은 백업 내용으로 바뀝니다.'))return;const combined=new Map(customPlaces.map(p=>[p.id,p]));valid.customPlaces.forEach(p=>combined.set(p.id,p));if(await saveData({...records,...valid.records},[...combined.values()])){$('backup-dialog').close();render(true);toast('백업 기록을 가져왔습니다.');}}catch(err){Sync.notice(err instanceof SyntaxError?'올바른 JSON 백업 파일이 아닙니다.':err.message||'파일을 읽지 못했습니다.');}finally{e.target.value='';}});
 $('add-name').addEventListener('change',()=>{
   if (!$('add-pref').value && $('add-kind').value==='shrine')
     $('add-pref').value=ShrineRanks.suggestPrefecture($('add-name').value);
 });
-$('add-pref').innerHTML='<option value="">지역을 선택해 주세요</option>'+PREFS.map(p=>`<option>${p}</option>`).join('');$('add-btn').addEventListener('click',()=>openDiscover(search));$('add-form').addEventListener('submit',e=>{e.preventDefault();const name=$('add-name').value.trim(),lat=$('add-lat').value,lng=$('add-lng').value;if(!name){toast('장소 이름을 입력해 주세요.');return;}if(!!lat!==!!lng){toast('위도와 경도를 함께 입력해 주세요.');return;}const place=ShrineRanks.restored({id:`custom-${crypto.randomUUID()}`,name,prefecture:$('add-pref').value,kind:$('add-kind').value,category:'직접 추가',lat:lat?Number(lat):null,lng:lng?Number(lng):null,note:''});const existing=Journal.findDuplicate(place,allPlaces());if(existing){$('add-dialog').close();setCollection(Journal.kindOf(existing));openDetail(existing.id);toast('이미 등록된 장소의 기록을 열었습니다.');return;}if(saveData(records,[...customPlaces,place])){$('add-dialog').close();setCollection(place.kind);toast('새로운 장소를 추가했습니다.');openDetail(place.id);}});
+$('add-pref').innerHTML='<option value="">지역을 선택해 주세요</option>'+PREFS.map(p=>`<option>${p}</option>`).join('');$('add-btn').addEventListener('click',()=>openDiscover(search));$('add-form').addEventListener('submit',async e=>{e.preventDefault();const name=$('add-name').value.trim(),lat=$('add-lat').value,lng=$('add-lng').value;if(!name){toast('장소 이름을 입력해 주세요.');return;}if(!!lat!==!!lng){toast('위도와 경도를 함께 입력해 주세요.');return;}const place=ShrineRanks.restored({id:`custom-${crypto.randomUUID()}`,name,prefecture:$('add-pref').value,kind:$('add-kind').value,category:'직접 추가',lat:lat?Number(lat):null,lng:lng?Number(lng):null,note:''});const existing=Journal.findDuplicate(place,allPlaces());if(existing){$('add-dialog').close();setCollection(Journal.kindOf(existing));openDetail(existing.id);toast('이미 등록된 장소의 기록을 열었습니다.');return;}if(await saveData(records,[...customPlaces,place])){$('add-dialog').close();setCollection(place.kind);toast('새로운 장소를 추가했습니다.');openDetail(place.id);}});
 ['about-btn','profile-btn'].forEach(id=>$(id).addEventListener('click',()=>showDialog('about-dialog')));document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}}));
 render();startMap();
 
@@ -1513,7 +1615,7 @@ document.querySelectorAll('[data-collection]').forEach(button=>{
   button.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();const next=collection==='shrine'?'temple':'shrine';setCollection(next);$(`${next}-tab`).focus();}});
 });
 function openDiscover(query=''){
-  if(!$('discover-dialog').open){$('discover-query').value=query.trim();$('discover-status').textContent='찾아보고 싶은 신사나 절의 이름을 입력해 주세요.';$('discover-results').innerHTML='';discoveredPlaces=[];showDialog('discover-dialog');}
+  if(!$('discover-dialog').open){$('discover-query').value=query.trim();$('discover-status').textContent='찾아보고 싶은 신사나 절의 이름을 입력해 주세요.';$('discover-results').innerHTML='';$('discover-submit').disabled=false;discoveredPlaces=[];showDialog('discover-dialog');}
   if(query.trim().length>=2)runDiscovery();else $('discover-query').focus();
 }
 function showResults(results,message){
@@ -1568,17 +1670,332 @@ $('confirm-place-kind').addEventListener('change',updateAddLabel);
 $('confirm-place-pref').addEventListener('change',updateAddLabel);
 $('confirm-place-goshuin').addEventListener('change',event=>{if(event.target.checked)$('confirm-place-visited').checked=true;});
 $('confirm-place-visited').addEventListener('change',event=>{if(!event.target.checked)$('confirm-place-goshuin').checked=false;});
-$('confirm-place-form').addEventListener('submit',event=>{
+$('confirm-place-form').addEventListener('submit',async event=>{
   event.preventDefault();if(!pendingCandidate)return;
   const kind=$('confirm-place-kind').value,prefecture=$('confirm-place-pref').value;if(!PREFS.includes(prefecture)){toast('지역을 선택해 주세요.');return;}
   const place=ShrineRanks.restored({id:`custom-${pendingCandidate.sourceId}`,name:pendingCandidate.name.slice(0,100),prefecture,kind,category:pendingCandidate.kind===kind?pendingCandidate.category:'',lat:pendingCandidate.lat,lng:pendingCandidate.lng,note:'',sourceId:pendingCandidate.sourceId,sourceUrl:pendingCandidate.sourceUrl,originalName:pendingCandidate.originalName});
   const existing=Journal.findDuplicate(place,allPlaces());if(existing){$('confirm-place-dialog').close();setCollection(Journal.kindOf(existing));openDetail(existing.id);toast('이미 등록된 장소입니다.');return;}
   const nextRecord={visited:$('confirm-place-visited').checked,goshuin:$('confirm-place-goshuin').checked,wish:false,date:'',note:'',updatedAt:new Date().toISOString()};
-  if(saveData({...records,[place.id]:nextRecord},[...customPlaces,place])){$('confirm-place-dialog').close();setCollection(kind);toast(`${place.name}을 ${kind==='temple'?'절':'신사'} 목록에 추가했습니다.`);openDetail(place.id);pendingCandidate=null;}
+  if(await saveData({...records,[place.id]:nextRecord},[...customPlaces,place])){$('confirm-place-dialog').close();setCollection(kind);toast(`${place.name}을 ${kind==='temple'?'절':'신사'} 목록에 추가했습니다.`);openDetail(place.id);pendingCandidate=null;}
 });
 $('manual-add-btn').addEventListener('click',()=>{
   const query=$('discover-query').value.trim();$('discover-dialog').close();$('add-form').reset();$('add-name').value=query;$('add-kind').value=collection;$('add-pref').value=selectedPrefs.size===1?[...selectedPrefs][0]:ShrineRanks.suggestPrefecture(query)||'';showDialog('add-dialog');
 });
+
+</script>
+<script>
+// Firebase public web config is inserted by the local setup page, never from the URL.
+const SANPAI_CONFIG = {"apiKey":"AIzaSyDXhnLCeCpBnxG3QAbjLaiAN-Nph28_Gi0","authDomain":"goshuingallery-45754.firebaseapp.com","projectId":"goshuingallery-45754","appId":"1:350367825134:web:49bca566c6931761c287ff"};
+const Sync = (() => {
+  const limit=100, maxBytes=900*1024;
+  let api,auth,db,documentRef,account=null,unsubscribe,epoch=0,revision=0,used=0,stamp=0;
+  let phase='guest',busy=false,issue='',signedOutIssue='',migrationOffered=false,started=false;
+  let connectionTimer,remoteDraft=null,lastChange=0,moveSnapshot=null,gotSnapshot=false;
+  const nowDay=(time=Date.now())=>Math.floor((time+32400000)/86400000);
+  const remaining=()=>limit-(stamp && nowDay(stamp)===nowDay()?used:0);
+  const hasData=r=>!!(r?.visited||r?.goshuin||r?.wish||r?.note||r?.date);
+  const pack=d=>JSON.stringify({records:d.records,customPlaces:d.customPlaces});
+  const clean=(r,c)=>Journal.validate(snapshot(r,c));
+  function equal(a,b){
+    const norm=obj=>JSON.stringify([
+      Object.entries(obj.records).filter(([,r])=>hasData(r)).sort(([x],[y])=>x.localeCompare(y))
+        .map(([id,r])=>[id,r.visited,r.goshuin,r.wish,r.date,r.note]),
+      obj.customPlaces.slice().sort((x,y)=>x.id.localeCompare(y.id))
+    ]);
+    return norm(a)===norm(b);
+  }
+  function readLocal(){
+    const latest=localStorage.getItem(STORAGE_KEY);
+    const raw=latest??localStorage.getItem('sanpai-journal-v1');
+    return {raw,latest,data:raw?Journal.validate(JSON.parse(raw)):clean({},[])};
+  }
+  function setViewData(data,fit=false){
+    records=data.records;customPlaces=data.customPlaces;catalogCache=null;
+    render(fit);
+  }
+  function accountChange(){
+    ++epoch;unsubscribe?.();unsubscribe=null;documentRef=null;
+    clearTimeout(connectionTimer);busy=false;issue='';remoteDraft=null;
+    document.body.classList.remove('saving');revision=0;used=0;stamp=0;
+    moveSnapshot=null;migrationOffered=false;gotSnapshot=false;currentId=null;
+    clearTimeout(toast.timer);$('toast').classList.remove('visible');$('toast').textContent='';
+    document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+    discoveryController?.abort();++discoverySequence;discoveredPlaces=[];pendingCandidate=null;
+    for(const form of document.querySelectorAll('dialog form')) form.reset();
+    for(const id of ['detail-note','detail-date','add-name','discover-query','edit-korean-name','edit-japanese-name','import-file']){
+      const input=$(id);input.value='';if(input.type!=='file')input.defaultValue='';
+    }
+    for(const id of ['detail-title','detail-japanese','detail-location','discover-results','sync-alert-text','delete-place-name','confirm-place-name','confirm-place-location','local-stats']) $(id).textContent='';
+    $('detail-maps').removeAttribute('href');map?.closePopup();clearListFilters();
+    records=Object.create(null);customPlaces=[];catalogCache=null;setNav('all');
+  }
+  function errorText(e) {
+    const messages={
+      'auth/popup-closed-by-user':'로그인 창이 닫혔습니다. 다시 시도해 주세요.',
+      'auth/popup-blocked':'팝업이 차단됐어요. 이 사이트에 팝업을 허용하거나 기본 브라우저에서 열어 주세요.',
+      'auth/unauthorized-domain':'Firebase 인증 설정의 승인된 도메인에 이 사이트 주소를 추가해 주세요.',
+      'auth/operation-not-allowed':'Firebase 인증 설정에서 Google 로그인을 켜 주세요.',
+      'auth/network-request-failed':'로그인 서버에 연결할 수 없어요. 인터넷 연결을 확인해 주세요.',
+      'auth/invalid-api-key':'Firebase 웹 앱 설정을 확인해 주세요.',
+      'auth/web-storage-unsupported':'이 브라우저에서 로그인하려면 사이트 저장 공간을 허용해 주세요.',
+      'permission-denied':'계정에 저장할 권한이 없거나 저장 한도에 도달했습니다. 로그인과 보안 규칙, 기기 시간을 확인해 주세요.',
+      'resource-exhausted':'사이트의 사용 한도에 도달했습니다. 잠시 후 다시 시도해 주세요.',
+      'unavailable':'인터넷에 연결한 후 다시 저장해 주세요.',
+      'aborted':'다른 곳에서 기록이 변경되었습니다. 최신 내용을 확인하고 다시 저장해 주세요.',
+      'unauthenticated':'로그인이 만료됐습니다. 다시 로그인해 주세요.'
+    };
+    return e?.friendly||messages[e?.code]||'동기화하지 못했습니다. 인터넷 연결과 Firebase 설정을 확인해 주세요.';
+  }
+  function refuse(text){throw Object.assign(new Error(text),{friendly:text});}
+  function notice(text){
+    $('sync-alert-text').textContent=text;
+    if(!$('sync-alert').open)showDialog('sync-alert');
+  }
+  function update(){
+    const online=!!account,ready=phase==='ready',pending=phase==='loading'||phase==='login';
+    const n=remaining();
+    const status=online ? (busy?'저장 중…':ready?'계정에 동기화됨':phase==='loading'?'불러오는 중…':'동기화 대기') :
+      phase==='boot'?'로그인 확인 중…':(storageOK?'이 기기에 저장':'저장 공간 확인 필요');
+    const label=online?(busy?'저장 중…':ready?'내 계정 · '+n+'회 남음':phase==='loading'?'연결 중…':'내 계정'):pending?'로그인 중…':'Google 로그인';
+    $('save-state').innerHTML='<span></span>'+status;
+    $('save-state').style.color=(online?!ready:!storageOK)?'#944837':'';
+    $('account-caption').textContent=label;
+    $('account-btn').setAttribute('aria-label',label+' · 계정 관리');
+    $('account-btn').dataset.cloud=String(online);
+    $('account-btn').dataset.alert=String(online&&(!ready||!n));
+    $('user-label').textContent=online?account.displayName||'Google 계정':'이 기기의 기록';
+    $('user-contact').textContent=online?account.email||'Google 로그인':storageOK?'이 브라우저에만 저장합니다.':'기기의 저장 공간을 확인해 주세요.';
+    $('account-title').textContent=online?'계정과 동기화':'내 참배록';
+    $('local-options').hidden=online;
+    $('online-options').hidden=!online;
+    $('google-login').disabled=phase!=='guest'||!auth;
+    $('retry-sdk').hidden=phase!=='unavailable';
+    $('logout').disabled=busy;
+    $('retry-sync').hidden=ready||busy;
+    $('daily-box').hidden=!revision&&!ready;
+    $('remaining').textContent=n+' / 100회';$('meter').value=n;
+    $('move-panel').hidden=!online||!ready||!moveSnapshot;
+    $('move-now').disabled=busy||!n;
+    const note=online?(issue||(busy?'계정에 저장하고 있어요.':ready?(n?'기기 간 동기화가 켜져 있습니다.':'오늘 저장할 수 있는 100회를 모두 사용했습니다.'):'계정 기록을 가져오고 있어요.')):signedOutIssue;
+    $('account-message').textContent=note;
+    $('account-message').classList.toggle('warn',!!(issue||signedOutIssue||online&&!n));
+    const warn=online&&(issue||(ready&&n===0?'오늘 저장 100회를 모두 사용했습니다. 한국 시간 자정까지 열람과 백업만 가능합니다.':''));
+    $('cloud-notice').hidden=!warn;$('cloud-notice-text').textContent=warn||'';
+    $('detail-dialog').querySelector('.storage-note').textContent=online?
+      (ready?'계정에 저장 · 오늘 '+n+'회 남음 · 한국 시간 자정 초기화':'계정에 연결한 후 저장할 수 있습니다.'):'이 브라우저에 저장됩니다. 백업으로 기록을 옮길 수 있어요.';
+    $('backup-dialog').querySelector('.storage-note').textContent=online?'현재 로그인한 계정의 기록입니다. 백업을 가져오면 해당 계정에 저장됩니다.':'브라우저 데이터를 지우면 기기 기록도 지워집니다. 백업 파일을 보관해 주세요.';
+    $('backup-btn').disabled=!!(online&&!ready&&!revision)||phase==='boot';
+  }
+  function fillMigration(){
+    moveSnapshot=null;
+    try {
+      const s=readLocal(),count=Object.values(s.data.records).filter(hasData).length,added=s.data.customPlaces.length;
+      if(count||added){
+        moveSnapshot=s;
+        $('local-stats').textContent='기록이 있는 장소 '+count+'곳 · 직접 추가한 장소 '+added+'곳';
+      }
+    } catch {$('local-stats').textContent='기기 기록을 읽지 못했습니다.';}
+  }
+  function openAccount(){
+    if(account&&phase==='ready')fillMigration();
+    update();if(!$('account-dialog').open)showDialog('account-dialog');
+  }
+  function unpack(snap){
+    if(!snap.exists())return {revision:0,used:0,stamp:0,data:clean({},[])};
+    const doc=snap.data();
+    if(!Number.isInteger(doc.revision)||!Number.isInteger(doc.used)||!doc.savedAt?.toMillis)refuse('계정 기록의 형식을 확인해 주세요. 저장된 값은 유지됩니다.');
+    try{
+      const payload=JSON.parse(doc.payload);
+      return {revision:doc.revision,used:doc.used,stamp:doc.savedAt.toMillis(),data:clean(payload.records,payload.customPlaces)};
+    }catch{refuse('계정의 기록을 읽지 못했습니다. 덮어쓰지 않고 기존 기록을 보호합니다.');}
+  }
+  function applyNext(next,first){
+    if(next.revision<revision)return;
+    const changed=first||next.revision>revision;
+    revision=next.revision;stamp=next.stamp;used=next.used;
+    if(changed){
+      if(!first&&$('detail-dialog').open&&currentId){
+        const detail=d=>JSON.stringify([d.records[currentId],d.customPlaces.find(p=>p.id===currentId)]);
+        if(detail({records,customPlaces})!==detail(next.data))remoteDraft=currentId;
+      }
+      setViewData(next.data,first);
+    }
+    update();
+  }
+  function subscribe(){
+    const session=epoch;
+    unsubscribe?.();clearTimeout(connectionTimer);
+    phase='loading';issue='';update();
+    connectionTimer=setTimeout(()=>{if(epoch===session&&phase==='loading'){
+      issue='계정에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.';update();
+    }},10000);
+    unsubscribe=api.onSnapshot(documentRef,{includeMetadataChanges:true},s=>{
+      if(epoch!==session||s.metadata.hasPendingWrites)return;
+      if(s.metadata.fromCache){
+        if(phase==='ready'){phase='waiting';issue='오프라인입니다. 인터넷에 연결하면 동기화를 다시 시작합니다.';update();}
+        return;
+      }
+      clearTimeout(connectionTimer);
+      try{
+        const next=unpack(s),first=!gotSnapshot;gotSnapshot=true;
+        phase='ready';issue='';
+        applyNext(next,first);
+        if(!migrationOffered){
+          migrationOffered=true;fillMigration();update();
+          if(moveSnapshot&&!next.revision&&!document.querySelector('dialog[open]'))openAccount();
+        }
+      }catch(e){phase='error';issue=errorText(e);update();}
+    },e=>{
+      if(epoch!==session)return;
+      clearTimeout(connectionTimer);phase='error';issue=errorText(e);update();
+    });
+  }
+  function onUser(user){
+    if(!user&&!account){
+      phase='guest';update();return;
+    }
+    accountChange();account=user;signedOutIssue='';
+    if(user){
+      documentRef=api.doc(db,'journals',user.uid);
+      subscribe();
+    }else{
+      phase='guest';
+      try{
+        const s=readLocal();lastStoredSnapshot=s.latest;storageOK=true;setViewData(s.data,true);
+      }catch{storageOK=false;}
+      update();toast('로그아웃했습니다. 이 기기의 기록을 표시합니다.');
+    }
+  }
+  async function login(){
+    if(!auth||phase!=='guest')return;
+    signedOutIssue='';phase='login';update();
+    try{
+      const provider=new api.GoogleAuthProvider();
+      provider.setCustomParameters({prompt:'select_account'});
+      await api.signInWithPopup(auth,provider);
+    }catch(e){if(!account){phase='guest';signedOutIssue=errorText(e);update();}}
+  }
+  async function signout(){
+    if(!auth||busy)return;
+    try{await api.signOut(auth);}catch{notice('로그아웃하지 못했습니다. 다시 시도해 주세요.');}
+  }
+  async function save(r,c){
+    const session=epoch;
+    if(busy||phase==='login'||phase==='boot'){notice('처리 중입니다. 잠시 후 다시 시도해 주세요.');return false;}
+    if(remoteDraft&&$('detail-dialog').open){
+      notice('다른 기기에서 이 장소를 수정했어요. 입력한 메모를 복사해 두고 창을 닫은 뒤 최신 기록을 다시 열어 주세요.');return false;
+    }
+    let next,before;
+    try{
+      before=clean(records,customPlaces);next=clean(r,c);
+    }catch(e){notice(e.message||'기록 형식을 확인해 주세요.');return false;}
+    if(equal(before,next)){return true;}
+    if(!account){
+      if(!storageOK){notice('이 기기의 이전 기록을 확인한 후 다시 시도해 주세요.');return false;}
+      return saveLocal(next.records,next.customPlaces);
+    }
+    if(phase!=='ready'||!navigator.onLine){notice('계정에 연결된 상태에서 저장해 주세요. 작성 중인 내용은 아직 저장되지 않았습니다.');return false;}
+    if(!remaining()){notice('오늘의 100회를 모두 사용했습니다. 한국 시간 자정부터 다시 저장할 수 있습니다.');return false;}
+    const payload=pack(next),version=revision,ref=documentRef;
+    if(new TextEncoder().encode(payload).length>maxBytes){notice('한 계정의 기록은 900KiB까지 저장할 수 있습니다. 백업한 뒤 메모나 추가 장소를 줄여 주세요.');return false;}
+    const long=Object.keys(next.records).filter(id=>next.records[id].note.length>500);
+    if(long.length){
+      const names=Journal.catalog(next.customPlaces,next.records).filter(p=>long.includes(p.id)).slice(0,3).map(p=>p.name).join(', ');
+      notice('500자를 초과한 메모가 '+long.length+'곳에 있습니다. '+names+' 등 긴 메모를 별도 보관하고 500자 이내로 줄인 후 다시 시도해 주세요. 원본은 유지됩니다.');return false;
+    }
+    busy=true;document.body.classList.add('saving');update();
+    try{
+      const result=await api.runTransaction(db,async tx=>{
+        const current=unpack(await tx.get(ref));
+        if(session!==epoch||auth.currentUser?.uid!==account?.uid)refuse('계정이 변경되었습니다.');
+        if(current.revision!==version)refuse('다른 기기에서 기록이 바뀌어 저장을 멈췄습니다. 최신 기록을 확인하고 다시 시도해 주세요.');
+        const now=Date.now();
+        const count=(nowDay(current.stamp)===nowDay(now)?current.used:0)+1;
+        if(count>limit)refuse('오늘의 100회를 모두 사용했습니다. 한국 시간 자정부터 다시 저장할 수 있습니다.');
+        tx.set(ref,{payload,revision:version+1,used:count,savedAt:api.serverTimestamp()});
+        return {revision:version+1,used:count,stamp:now,data:next};
+      },{maxAttempts:3});
+      if(session!==epoch)return false;
+      if(result.revision>revision)applyNext(result,false);
+      return true;
+    }catch(e){if(session===epoch)notice(errorText(e));return false;}
+    finally{if(session===epoch){busy=false;document.body.classList.remove('saving');update();}}
+  }
+  async function migrate(){
+    if(!account||!moveSnapshot||phase!=='ready'||busy)return;
+    let local;
+    try{local=readLocal();}catch{notice('이 기기의 기록을 읽지 못했습니다.');return;}
+    if(local.raw!==moveSnapshot.raw){fillMigration();update();notice('이 기기의 기록이 변경되었습니다. 복사할 내용을 다시 확인해 주세요.');return;}
+    const r={...records},c=[...customPlaces],ids=new Map();
+    for(const p of local.data.customPlaces){
+      const twin=customPlaces.find(x=>x.id===p.id)||Journal.findDuplicate(p,customPlaces);
+      if(twin)ids.set(p.id,twin.id);else c.push(p);
+    }
+    let saved=0,skipped=0;
+    for(const [id,item] of Object.entries(local.data.records)){
+      const dest=ids.get(id)||id;
+      if(hasData(r[dest])){skipped++;continue;}
+      if(hasData(item)){r[dest]=item;saved++;}
+    }
+    const added=c.length-customPlaces.length;
+    if(!added&&!saved){notice('새로 복사할 기록이 없습니다. 계정에 있던 기록은 유지됩니다.');return;}
+    if(await save(r,c)){
+      $('account-dialog').close();render(true);
+      toast('기록 '+saved+'곳과 추가 장소 '+added+'곳을 복사했습니다.'+(skipped?' 중복 기록 '+skipped+'곳은 유지했습니다.':''));
+    }
+  }
+  async function boot(){
+    if(started)return;
+    started=true;phase='boot';update();
+    if(!SANPAI_CONFIG||location.protocol==='file:'){
+      signedOutIssue=SANPAI_CONFIG?'Google 로그인은 GitHub Pages에 올린 주소에서 이용할 수 있습니다.':'웹 앱 설정이 필요합니다. 설정 도구에서 배포 파일을 만들어 주세요.';
+      phase='unavailable';update();return;
+    }
+    try{
+      const cdn='https://www.gstatic.com/firebasejs/13.5.1/';
+      const modules=await Promise.race([
+        Promise.all(['app','auth','firestore'].map(name=>import(cdn+'firebase-'+name+'.js'))),
+        new Promise((_,reject)=>setTimeout(()=>reject(new Error('timeout')),14000))
+      ]);
+      api=Object.assign({},...modules);
+      const app=api.initializeApp(SANPAI_CONFIG);
+      auth=api.initializeAuth(app,{persistence:api.browserSessionPersistence,popupRedirectResolver:api.browserPopupRedirectResolver});
+      db=api.initializeFirestore(app,{localCache:api.memoryLocalCache()});
+      // SDK initialized.
+      api.useDeviceLanguage(auth);
+      api.onAuthStateChanged(auth,onUser);
+    }catch{
+      phase='unavailable';signedOutIssue='Google 로그인에 연결할 수 없습니다. 이 기기에서 계속 기록할 수 있어요.';update();
+    }
+  }
+  $('account-btn').onclick=openAccount;$('notice-link').onclick=openAccount;
+  $('google-login').onclick=login;$('logout').onclick=signout;
+  $('move-now').onclick=migrate;$('retry-sdk').onclick=()=>location.reload();
+  $('retry-sync').onclick=()=>{if(account&&!busy)subscribe();};
+  $('detail-dialog').addEventListener('close',()=>{remoteDraft=null;});
+  // A draft opened during a cloud load must not overwrite the just-loaded account.
+  document.addEventListener('click',e=>{
+    if(!account)return;
+    const start=e.target.closest('[data-detail],[data-check],.map-popup-button,#add-btn,[data-discover],#manual-add-btn,[data-candidate],#backup-btn');
+    if(start&&(busy||!gotSnapshot)){
+      e.preventDefault();e.stopImmediatePropagation();
+      notice(busy?'계정에 저장 중입니다. 잠시만 기다려 주세요.':'계정 기록을 불러온 후 이용해 주세요. 연결이 어렵다면 계정 메뉴에서 다시 연결하거나 로그아웃할 수 있습니다.');
+    }
+  },true);
+  window.addEventListener('online',()=>{if(account&&phase!=='ready')subscribe();});
+  window.addEventListener('offline',()=>{if(account&&phase==='ready'){phase='waiting';issue='오프라인입니다. 연결이 복구되면 다시 저장해 주세요.';update();}});
+  window.addEventListener('beforeunload',e=>{if(busy){e.preventDefault();e.returnValue=true;}});
+  window.addEventListener('storage',e=>{
+    if(!account&&e.key===STORAGE_KEY&&e.newValue!==lastStoredSnapshot){
+      if(document.querySelector('dialog[open]'))return;
+      try{const s=readLocal();lastStoredSnapshot=s.latest;setViewData(s.data);}catch{}
+    }
+  });
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)update();});
+  setInterval(()=>{const key=nowDay();if(key!==lastChange){lastChange=key;update();}},15000);
+  return {boot,save,update,notice,session:()=>epoch,isAccount:()=>!!account};
+})();
+Sync.boot();
 
 </script>
 </body></html>
