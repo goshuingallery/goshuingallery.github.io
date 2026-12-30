@@ -1954,11 +1954,15 @@ const Sync = (() => {
     try{
       const cdn='https://www.gstatic.com/firebasejs/13.5.1/';
       const modules=await Promise.race([
-        Promise.all(['app','auth','firestore'].map(name=>import(cdn+'firebase-'+name+'.js'))),
+        Promise.all(['app','auth','firestore','app-check'].map(name=>import(cdn+'firebase-'+name+'.js'))),
         new Promise((_,reject)=>setTimeout(()=>reject(new Error('timeout')),14000))
       ]);
       api=Object.assign({},...modules);
       const app=api.initializeApp(SANPAI_CONFIG);
+      api.initializeAppCheck(app,{
+        provider:new api.ReCaptchaEnterpriseProvider("6Lev81IuAAAAAP__FXGLKNIfA2AQZyNc01T59pBP"),
+        isTokenAutoRefreshEnabled:true
+      });
       auth=api.initializeAuth(app,{persistence:api.browserSessionPersistence,popupRedirectResolver:api.browserPopupRedirectResolver});
       db=api.initializeFirestore(app,{localCache:api.memoryLocalCache()});
       // SDK initialized.
